@@ -1,16 +1,20 @@
 # Backwork Python SDK
 
-Official Python client for the [Backwork API](https://backworkhealth.com): Medicare coverage policies, medical code intelligence, prior authorization checks, claim validation, compliance review, and drug formulary evidence.
+[![CI](https://github.com/tylergibbs1/backwork-python/actions/workflows/ci.yml/badge.svg)](https://github.com/tylergibbs1/backwork-python/actions/workflows/ci.yml)
+
+Official Python client for the [Backwork API](https://backworkhealth.com): Medicare coverage policies, medical code intelligence, prior authorization checks, claim validation, compliance review, and drug formulary evidence. Full API docs live at [backworkhealth.com/docs](https://backworkhealth.com/docs).
 
 ## Installation
 
+Requires Python 3.8 or newer. The package is not on PyPI yet, so install it from GitHub:
+
 ```bash
-pip install backwork-api
+pip install "git+https://github.com/tylergibbs1/backwork-python@v2.0.0"
 ```
 
-Requires Python 3.8 or newer.
+Once published, it will install with `pip install backwork-api`. Either way it imports as `backwork`.
 
-## Quick Start
+## Quick start
 
 ```python
 from backwork import BackworkClient
@@ -31,9 +35,9 @@ print(prior_auth["data"]["pa_required"])
 
 Get an API key from the [Backwork dashboard](https://backworkhealth.com/dashboard).
 
-## Core Workflows
+## Core workflows
 
-### Code Lookup
+### Code lookup
 
 ```python
 result = client.lookup_code(
@@ -45,7 +49,7 @@ result = client.lookup_code(
 )
 ```
 
-### Policy Search and Retrieval
+### Policy search and retrieval
 
 ```python
 policies = client.list_policies(
@@ -59,7 +63,7 @@ policies = client.list_policies(
 policy = client.get_policy("L33831", include=["criteria", "codes"])
 ```
 
-### Prior Authorization and Claim Validation
+### Prior authorization and claim validation
 
 ```python
 pa = client.check_prior_auth(
@@ -81,7 +85,7 @@ print(claim["data"]["coverage_status"], claim["data"]["denial_risk"])
 print(claim["data"]["issues"], claim["data"]["matched_policies"])
 ```
 
-### Coverage, Spending, and Compliance
+### Coverage, spending, and compliance
 
 ```python
 criteria = client.search_criteria(q="diabetes", section="indications", limit=10)
@@ -91,7 +95,7 @@ changes = client.list_unreviewed_changes(limit=10)
 stats = client.get_compliance_stats()
 ```
 
-### Drug Formulary Evidence
+### Drug formulary evidence
 
 ```python
 formulary = client.search_drug_formulary_evidence(
@@ -101,7 +105,7 @@ formulary = client.search_drug_formulary_evidence(
 )
 ```
 
-## Error Handling
+## Error handling
 
 ```python
 from backwork import (
@@ -150,9 +154,11 @@ python -m pip install -e ".[dev]"
 PYTHONPATH=src python -m pytest
 ```
 
+CI runs the test suite on Python 3.8 through 3.13 for pushes to `master` and pull requests, via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
 ## Release
 
-The package publishes to PyPI as `backwork-api` and imports as `backwork`.
+The package publishes to PyPI as `backwork-api` and imports as `backwork`. The `v1.0.0` and `v2.0.0` publish runs failed, so Trusted Publishing still needs to be set up (step 1).
 
 1. Configure PyPI Trusted Publishing for `tylergibbs1/backwork-python`, workflow `publish.yml`, environment `pypi`, project `backwork-api`.
 2. Update `setup.py` and `src/backwork/__init__.py` to the new version.
